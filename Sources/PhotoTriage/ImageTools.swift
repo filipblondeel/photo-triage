@@ -141,8 +141,8 @@ enum ImageTools {
         return await Task.detached(priority: .userInitiated) {
             let image = makeThumbnail(for: url, maxPixel: longestSide)
             if let image { fullCache.setObject(image, forKey: key) }
-            return image
-        }.value
+            return ImageBox(image: image)
+        }.value.image
     }
 
     static func load(_ url: URL, maxPixel: Int) async -> NSImage? {
@@ -151,9 +151,15 @@ enum ImageTools {
         return await Task.detached(priority: .userInitiated) {
             let image = makeThumbnail(for: url, maxPixel: maxPixel)
             if let image { cache.setObject(image, forKey: key) }
-            return image
-        }.value
+            return ImageBox(image: image)
+        }.value.image
     }
+}
+
+/// Carries a freshly decoded, never-mutated `NSImage` out of a detached task.
+/// `NSImage` is only `Sendable` from macOS 14; the deployment target is 13.
+private struct ImageBox: @unchecked Sendable {
+    let image: NSImage?
 }
 
 enum FolderScanner {

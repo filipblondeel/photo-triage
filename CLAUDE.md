@@ -6,8 +6,8 @@ sessions, and the app detects photos that are already in the library.
 
 ## Status
 
-- All source was written in a Linux sandbox and **has never been compiled**.
-  First job: run `./build.sh`, fix any compiler errors, then launch and test.
+- Builds cleanly (no errors or warnings) with Xcode's toolchain via `./build.sh`.
+  Not yet tested by launching the app.
 - The owner's Mac was building with a broken Command Line Tools install
   (`PackageDescription` link error on the manifest). Fix is to use full Xcode:
   `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`.
